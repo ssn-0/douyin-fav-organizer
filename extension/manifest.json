@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "抖音收藏整理",
+  "version": "0.6.1",
+  "description": "在抖音收藏夹页面内打开整理面板：扫描网页版收藏，用大模型（任意 OpenAI 兼容 API）按主题给出归类方案，预览确认后创建收藏夹并归类。数据只保存在本机。",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["https://www.douyin.com/*", "https://api.siliconflow.cn/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "打开抖音收藏整理面板（收藏夹页面内也有入口按钮）" },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sidepanel.html",
+        "sidepanel.css",
+        "app.js",
+        "lib/util.js",
+        "lib/dom.js",
+        "lib/store.js",
+        "lib/bridge.js",
+        "lib/scanner.js",
+        "lib/llm.js",
+        "lib/execute.js"
+      ],
+      "matches": ["https://www.douyin.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": ["content/panel-ui.js"],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": ["content/bridge-relay.js"],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": ["content/bridge-main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
